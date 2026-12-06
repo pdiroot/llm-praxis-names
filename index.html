@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name Generator</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #1b1612;
+      color: #e8dcc4;
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    main {
+      width: min(90vw, 30rem);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: #2a221b;
+      border: 1px solid #6b5a3e;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 0 0.4rem #221b15, 0 1rem 3rem #000a;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
+    }
+
+    .lead {
+      margin: 0.5rem 0 2rem;
+      color: #a8987c;
+      font-style: italic;
+    }
+
+    select,
+    button {
+      padding: 0.5rem 1rem;
+      font: inherit;
+      color: inherit;
+      background: #1b1612;
+      border: 1px solid #6b5a3e;
+      border-radius: 0.25rem;
+    }
+
+    select {
+      text-transform: capitalize;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      border-color: #e8dcc4;
+    }
+
+    #name {
+      min-height: 3rem;
+      margin: 2rem 0 0;
+      font-size: 2.25rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Name Generator</h1>
+    <p class="lead">A name for your next Dungeons &amp; Dragons character.</p>
+    <label for="race">Race</label>
+    <select id="race"></select>
+    <button id="generate" type="button">Generate a name</button>
+    <p id="name" aria-live="polite"></p>
+  </main>
+  <script>
+    const select = document.getElementById("race");
+    const name = document.getElementById("name");
+
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+    // Read a file with no cache, so that a reload shows a new deployment at once.
+    const load = (file) => fetch(file, { cache: "no-store" }).then((response) => response.json());
+
+    async function main() {
+      const [races, config] = await Promise.all([load("races.json"), load("config.json")]);
+
+      const generate = () => {
+        const race = races[select.value];
+
+        name.textContent = `${pick(race.first)} ${pick(race.last)}`;
+        name.style.color = race.color;
+      };
+
+      for (const race of Object.keys(races)) select.add(new Option(race, race));
+      select.value = config.race;
+      select.addEventListener("change", generate);
+      document.getElementById("generate").addEventListener("click", generate);
+      generate();
+    }
+
+    main().catch(() => {
+      name.textContent = "The names did not load.";
+    });
+  </script>
+</body>
+</html>
