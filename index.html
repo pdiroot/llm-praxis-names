@@ -83,8 +83,8 @@
 
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-    // Read a file with no cache, so that a reload shows a new deployment at once.
-    const load = (file) => fetch(file, { cache: "no-store" }).then((response) => response.json());
+    // Read a file with no cache, also of GitHub Pages, so a reload shows a new version.
+    const load = (file) => fetch(`${file}?${Date.now()}`, { cache: "no-store" }).then((response) => response.json());
 
     async function main() {
       const [races, config] = await Promise.all([load("races.json"), load("config.json")]);

@@ -8,21 +8,13 @@ one last name of its race.
 | `index.html` | The page |
 | `races.json` | The color, 10 first names and 10 last names of each race |
 | `config.json` | The race that the page shows first |
-| `kustomization.yaml`, `deployment.yaml`, `service.yaml` | The Kubernetes manifests |
-| `.github/workflows/deploy.yml` | The pipeline |
 
-A push to the branch `live` deploys the page. The branch `main` holds the
-start state of the page.
+GitHub Pages publishes the branch `live`. The branch `main` holds the start
+state of the page.
 
 ## Development
 
-Before you run the tests, run the setup script to prepare the environment:
-
-```shell
-./scripts/setup.sh
-```
-
-Then run the tests:
+Run the tests:
 
 ```shell
 ./tests/test.sh
