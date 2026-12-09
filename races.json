@@ -25,5 +25,32 @@
       "Oakhurst",
       "Thornwick"
     ]
+  },
+  "elf": {
+    "color": "#8fd3b0",
+    "first": [
+      "Aelindra",
+      "Caelith",
+      "Faelorin",
+      "Ilythiel",
+      "Liriel",
+      "Merenwyn",
+      "Naevaris",
+      "Sylvanel",
+      "Thaliorn",
+      "Veyrilan"
+    ],
+    "last": [
+      "Dawnwhisper",
+      "Evenglade",
+      "Moonbrook",
+      "Silverleaf",
+      "Starweave",
+      "Sunpetal",
+      "Thistledew",
+      "Twilightbough",
+      "Windsong",
+      "Yewshade"
+    ]
   }
 }
