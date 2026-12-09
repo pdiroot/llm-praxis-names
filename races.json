@@ -52,5 +52,32 @@
       "Windsong",
       "Yewshade"
     ]
+  },
+  "dwarf": {
+    "color": "#c0623a",
+    "first": [
+      "Brondar",
+      "Hadrik",
+      "Korvin",
+      "Dagna",
+      "Orsik",
+      "Valdis",
+      "Bruna",
+      "Gorvan",
+      "Helka",
+      "Torvek"
+    ],
+    "last": [
+      "Anvilbrow",
+      "Coalbeard",
+      "Deepdelver",
+      "Forgeheart",
+      "Granitefist",
+      "Ironmantle",
+      "Oreseeker",
+      "Rockhelm",
+      "Stonebraid",
+      "Tunnelwright"
+    ]
   }
 }
